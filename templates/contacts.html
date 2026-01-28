@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  {% extends "base.html" %}
+{% block title %}Contacts{% endblock %}
+{% block content %}
+<h2>Department Contacts</h2>
+<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addContactModal">Add Contact</button>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Department</th>
+      <th>Contact Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for dept in departments %}
+    <tr>
+      <td>{{ dept.name }}</td>
+      <td>{{ dept.contact_name }}</td>
+      <td>{{ dept.contact_email }}</td>
+      <td>{{ dept.contact_phone }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+</body>
+</html>
