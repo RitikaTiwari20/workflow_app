@@ -303,166 +303,166 @@ app.config.from_object(Config)
 
 # Database
 db = SQLAlchemy(app)
-# migrate = Migrate(app, db)
+migrate = Migrate(app, db)
 
-# # Login manager
-# login_manager = LoginManager(app)
-# login_manager.login_view = "login"
+# Login manager
+login_manager = LoginManager(app)
+login_manager.login_view = "login"
 
 
 @app.route("/") 
 def index(): 
     return "Flask is running!"
 
-## Import models
-# from models.user import User
-# from models.task import Task
-# from models.inventory import Inventory
-# from models.department import Department
-# from models.team import Team
+# Import models
+from models.user import User
+from models.task import Task
+from models.inventory import Inventory
+from models.department import Department
+from models.team import Team
 
-# @login_manager.user_loader
-# def load_user(user_id):
-#     return User.query.get(int(user_id))
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))
 
-# # ------------------ ROUTES ------------------
+# ------------------ ROUTES ------------------
 
-# @app.route("/")
-# @login_required
-# def dashboard():
-#     return render_template("dashboard.html",
-#                            task_count=Task.query.count(),
-#                            inventory_count=Inventory.query.count(),
-#                            department_count=Department.query.count())
+@app.route("/")
+@login_required
+def dashboard():
+    return render_template("dashboard.html",
+                           task_count=Task.query.count(),
+                           inventory_count=Inventory.query.count(),
+                           department_count=Department.query.count())
 
-# # ---------- AUTH ----------
-# @app.route("/login", methods=["GET", "POST"])
-# def login():
-#     if request.method == "POST":
-#         user = User.query.filter_by(username=request.form["username"]).first()
-#         if user and user.check_password(request.form["password"]):
-#             login_user(user)
-#             return redirect(url_for("dashboard"))
-#         flash("Invalid credentials")
-#     return render_template("login.html")
+# ---------- AUTH ----------
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        user = User.query.filter_by(username=request.form["username"]).first()
+        if user and user.check_password(request.form["password"]):
+            login_user(user)
+            return redirect(url_for("dashboard"))
+        flash("Invalid credentials")
+    return render_template("login.html")
 
-# @app.route("/logout")
-# @login_required
-# def logout():
-#     logout_user()
-#     return redirect(url_for("login"))
+@app.route("/logout")
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for("login"))
 
-# # ---------- TASKBOARD ----------
-# @app.route("/taskboard")
-# @login_required
-# def taskboard():
-#     tasks = Task.query.all()
-#     return render_template("taskboard.html", tasks=tasks)
+# ---------- TASKBOARD ----------
+@app.route("/taskboard")
+@login_required
+def taskboard():
+    tasks = Task.query.all()
+    return render_template("taskboard.html", tasks=tasks)
 
-# @app.route("/task/add", methods=["POST"])
-# @login_required
-# def add_task():
-#     task = Task(title=request.form["title"],
-#                 description=request.form["description"],
-#                 priority=request.form["priority"],
-#                 deadline=request.form["deadline"],
-#                 progress="To Do",
-#                 team_id=current_user.team_id)
-#     db.session.add(task)
-#     db.session.commit()
-#     return redirect(url_for("taskboard"))
+@app.route("/task/add", methods=["POST"])
+@login_required
+def add_task():
+    task = Task(title=request.form["title"],
+                description=request.form["description"],
+                priority=request.form["priority"],
+                deadline=request.form["deadline"],
+                progress="To Do",
+                team_id=current_user.team_id)
+    db.session.add(task)
+    db.session.commit()
+    return redirect(url_for("taskboard"))
 
-# @app.route("/task/edit/<int:task_id>", methods=["POST"])
-# @login_required
-# def edit_task(task_id):
-#     task = Task.query.get_or_404(task_id)
-#     task.title = request.form["title"]
-#     task.description = request.form["description"]
-#     task.priority = request.form["priority"]
-#     db.session.commit()
-#     return redirect(url_for("taskboard"))
+@app.route("/task/edit/<int:task_id>", methods=["POST"])
+@login_required
+def edit_task(task_id):
+    task = Task.query.get_or_404(task_id)
+    task.title = request.form["title"]
+    task.description = request.form["description"]
+    task.priority = request.form["priority"]
+    db.session.commit()
+    return redirect(url_for("taskboard"))
 
-# @app.route("/task/delete/<int:task_id>", methods=["POST"])
-# @login_required
-# def delete_task(task_id):
-#     task = Task.query.get_or_404(task_id)
-#     db.session.delete(task)
-#     db.session.commit()
-#     return redirect(url_for("taskboard"))
+@app.route("/task/delete/<int:task_id>", methods=["POST"])
+@login_required
+def delete_task(task_id):
+    task = Task.query.get_or_404(task_id)
+    db.session.delete(task)
+    db.session.commit()
+    return redirect(url_for("taskboard"))
 
-# # ---------- INVENTORY ----------
-# @app.route("/inventory")
-# @login_required
-# def inventory():
-#     items = Inventory.query.all()
-#     return render_template("inventory.html", inventory=items)
+# ---------- INVENTORY ----------
+@app.route("/inventory")
+@login_required
+def inventory():
+    items = Inventory.query.all()
+    return render_template("inventory.html", inventory=items)
 
-# @app.route("/inventory/add", methods=["POST"])
-# @login_required
-# def add_inventory():
-#     item = Inventory(name=request.form["name"],
-#                      type=request.form["type"],
-#                      status=request.form["status"],
-#                      quantity=request.form["quantity"],
-#                      department_id=1)  # demo: assign to dept 1
-#     db.session.add(item)
-#     db.session.commit()
-#     return redirect(url_for("inventory"))
+@app.route("/inventory/add", methods=["POST"])
+@login_required
+def add_inventory():
+    item = Inventory(name=request.form["name"],
+                     type=request.form["type"],
+                     status=request.form["status"],
+                     quantity=request.form["quantity"],
+                     department_id=1)  # demo: assign to dept 1
+    db.session.add(item)
+    db.session.commit()
+    return redirect(url_for("inventory"))
 
-# @app.route("/inventory/edit/<int:item_id>", methods=["POST"])
-# @login_required
-# def edit_inventory(item_id):
-#     item = Inventory.query.get_or_404(item_id)
-#     item.name = request.form["name"]
-#     item.quantity = request.form["quantity"]
-#     item.status = request.form["status"]
-#     db.session.commit()
-#     return redirect(url_for("inventory"))
+@app.route("/inventory/edit/<int:item_id>", methods=["POST"])
+@login_required
+def edit_inventory(item_id):
+    item = Inventory.query.get_or_404(item_id)
+    item.name = request.form["name"]
+    item.quantity = request.form["quantity"]
+    item.status = request.form["status"]
+    db.session.commit()
+    return redirect(url_for("inventory"))
 
-# @app.route("/inventory/delete/<int:item_id>", methods=["POST"])
-# @login_required
-# def delete_inventory(item_id):
-#     item = Inventory.query.get_or_404(item_id)
-#     db.session.delete(item)
-#     db.session.commit()
-#     return redirect(url_for("inventory"))
+@app.route("/inventory/delete/<int:item_id>", methods=["POST"])
+@login_required
+def delete_inventory(item_id):
+    item = Inventory.query.get_or_404(item_id)
+    db.session.delete(item)
+    db.session.commit()
+    return redirect(url_for("inventory"))
 
-# # ---------- CONTACTS ----------
-# @app.route("/contacts")
-# @login_required
-# def contacts():
-#     departments = Department.query.all()
-#     return render_template("contacts.html", departments=departments)
+# ---------- CONTACTS ----------
+@app.route("/contacts")
+@login_required
+def contacts():
+    departments = Department.query.all()
+    return render_template("contacts.html", departments=departments)
 
-# @app.route("/contacts/add", methods=["POST"])
-# @login_required
-# def add_contact():
-#     dept = Department(name=request.form["name"],
-#                       contact_name=request.form["contact_name"],
-#                       contact_email=request.form["contact_email"],
-#                       contact_phone=request.form["contact_phone"])
-#     db.session.add(dept)
-#     db.session.commit()
-#     return redirect(url_for("contacts"))
+@app.route("/contacts/add", methods=["POST"])
+@login_required
+def add_contact():
+    dept = Department(name=request.form["name"],
+                      contact_name=request.form["contact_name"],
+                      contact_email=request.form["contact_email"],
+                      contact_phone=request.form["contact_phone"])
+    db.session.add(dept)
+    db.session.commit()
+    return redirect(url_for("contacts"))
 
-# @app.route("/contacts/edit/<int:dept_id>", methods=["POST"])
-# @login_required
-# def edit_contact(dept_id):
-#     dept = Department.query.get_or_404(dept_id)
-#     dept.contact_name = request.form["contact_name"]
-#     dept.contact_email = request.form["contact_email"]
-#     dept.contact_phone = request.form["contact_phone"]
-#     db.session.commit()
-#     return redirect(url_for("contacts"))
+@app.route("/contacts/edit/<int:dept_id>", methods=["POST"])
+@login_required
+def edit_contact(dept_id):
+    dept = Department.query.get_or_404(dept_id)
+    dept.contact_name = request.form["contact_name"]
+    dept.contact_email = request.form["contact_email"]
+    dept.contact_phone = request.form["contact_phone"]
+    db.session.commit()
+    return redirect(url_for("contacts"))
 
-# @app.route("/contacts/delete/<int:dept_id>", methods=["POST"])
-# @login_required
-# def delete_contact(dept_id):
-#     dept = Department.query.get_or_404(dept_id)
-#     db.session.delete(dept)
-#     db.session.commit()
-#     return redirect(url_for("contacts"))
+@app.route("/contacts/delete/<int:dept_id>", methods=["POST"])
+@login_required
+def delete_contact(dept_id):
+    dept = Department.query.get_or_404(dept_id)
+    db.session.delete(dept)
+    db.session.commit()
+    return redirect(url_for("contacts"))
 
-# # ------------------ MAIN ------------------
-# if __name__ == "__main__":
-#     app.run(debug=True)
+# ------------------ MAIN ------------------
+if __name__ == "__main__":
+    app.run(debug=True)
